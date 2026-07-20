@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengeluaran Bulanan</title>
+    <link rel="stylesheet" href="belajar css.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <header class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Dashboard Pengeluaran Bulanan</p>
+          <h1>Kelola pengeluaranku dengan lebih tenang.</h1>
+          <p>
+            Catat setiap kebutuhan harian, pantau batas budget, dan lihat
+            seberapa jauh pengeluaranmu dari target bulan ini.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <label for="budgetMonth">Pilih bulan</label>
+          <select id="budgetMonth"></select>
+          <label for="budget">Batas budget bulanan</label>
+          <input id="budget" type="number" min="0" step="1000" value="5000000" />
+          <button id="setBudgetBtn" type="button">Terapkan</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card form-card">
+          <h2>Tambah pengeluaran</h2>
+          <form id="expenseForm">
+            <input id="item" type="text" placeholder="Contoh: Makan siang" required />
+            <input id="amount" type="number" min="0" step="1000" placeholder="Nominal" required />
+            <select id="category" required>
+              <option value="">Pilih kategori</option>
+              <option value="Makan">Makan</option>
+              <option value="Transport">Transport</option>
+              <option value="Belanja">Belanja</option>
+              <option value="Tagihan">Tagihan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <select id="paymentMethod" required>
+              <option value="">Pilih metode pembayaran</option>
+              <option value="Tunai">Tunai</option>
+              <option value="Transfer">Transfer</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="Kartu">Kartu</option>
+            </select>
+            <input id="date" type="date" required />
+            <button type="submit">Simpan</button>
+          </form>
+        </section>
+
+        <section class="card summary-card">
+          <div class="summary-grid">
+            <div class="stat">
+              <span>Total bulan ini</span>
+              <strong id="totalAmount">Rp 0</strong>
+            </div>
+            <div class="stat">
+              <span>Rata-rata per hari</span>
+              <strong id="averagePerDay">Rp 0</strong>
+            </div>
+            <div class="stat">
+              <span>Sisa budget</span>
+              <strong id="remainingBudget">Rp 0</strong>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-bar">
+              <div id="progressFill"></div>
+            </div>
+            <p id="budgetMessage">Budget belum diatur.</p>
+          </div>
+        </section>
+      </main>
+      
+      <section class="card monthly-card">
+        <div class="list-header">
+          <h2>Ringkasan per bulan</h2>
+        </div>
+        <div id="monthlySummary" class="monthly-summary"></div>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-header">
+          <h2>Riwayat pengeluaran</h2>
+          <button id="clearBtn" type="button">Hapus semua</button>
+        </div>
+        <ul id="expenseList"></ul>
+      </section>
+    </div>
+
+    <!-- Modal untuk history bulanan -->
+    <div id="monthlyHistoryModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Riwayat Bulan</h2>
+          <button class="modal-close" id="closeModalBtn">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="modalHistoryList" class="history-list"></div>
+          <div id="modalSummary" class="modal-summary">
+            <div class="summary-item">
+              <span>Total pengeluaran</span>
+              <strong id="modalTotalAmount">Rp 0</strong>
+            </div>
+            <div class="summary-item">
+              <span>Jumlah transaksi</span>
+              <strong id="modalTransactionCount">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="belajar.js"></script>
+  </body>
+</html>
